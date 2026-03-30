@@ -1,0 +1,15 @@
+[Unit]
+Description=Smartcard Kiosk Access
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 /home/kiosk/access.py
+Restart=always
+RestartSec=1
+
+# ВАЖНО — привязка к GUI
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=/home/kiosk/.Xauthority
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,11 @@
+while ! xset q >/dev/null 2>&1; do
+  sleep 1
+done
+
+xset -dpms
+xset s off
+xset s noblank
+
+unclutter &
+
+python3 /home/kiosk/access.py &

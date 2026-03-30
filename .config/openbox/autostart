@@ -1,0 +1,12 @@
+#!/bin/bash
+
+export DISPLAY=:0
+export XAUTHORITY=/home/kiosk/.Xauthority
+
+sleep 5
+
+xset -dpms
+xset s off
+xset s noblank
+
+python3 /home/kiosk/access.py &

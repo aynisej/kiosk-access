@@ -1,31 +1,32 @@
 # SmartCard Kiosk Access System
 
-Hardware-enforced access control system for Linux kiosks using smart cards (PC/SC).
+System that controls access to a kiosk environment based on smartcard presence.
 
-## Overview
+## Features
 
-This project controls system access using a smart card.
+- Auto login into XFCE when card is inserted
+- Kill all user sessions when card removed
+- Disable SSH access without card
+- Block network interfaces without card
+- Restore full access when card inserted
 
-Without card:
-- GUI disabled
-- SSH disabled
-- Network disabled
+## Components
 
-With card:
-- GUI enabled
-- SSH enabled
-- Network restored
+- access.py — main control logic
+- kiosk-access.service — systemd service
+
+## Requirements
+
+- Kali Linux (ARM / Raspberry Pi)
+- PCSC smartcard reader
+- Python3 + pyscard
 
 ## Installation
 
-Install dependencies:
-
-sudo apt install pcscd pcsc-tools python3-pyscard
-
 Copy files:
 
-sudo cp access.py /home/kiosk/
-sudo cp kiosk-access.service /etc/systemd/system/
+/home/kiosk/access.py
+/etc/systemd/system/kiosk-access.service
 
 Enable service:
 
@@ -33,12 +34,16 @@ sudo systemctl daemon-reload
 sudo systemctl enable kiosk-access
 sudo systemctl start kiosk-access
 
-Disable SSH autostart:
+## Warning
 
-sudo systemctl disable ssh
-sudo systemctl disable ssh.socket
+This system will:
 
-## Usage
+- kill all sessions
+- disable SSH
+- drop network interfaces
 
-Insert card → unlock system  
-Remove card → lock system
+Use carefully on remote systems.
+
+## Author
+
+aynisej

@@ -1,9 +1,18 @@
-.env
-*.key
-*.pem
-*.log
+# Python
 __pycache__/
 *.pyc
+
+# Logs
+*.log
+
+# System
+.Xauthority
+.xsession-errors
+.cache/
+.local/
+
+# SSH
 .ssh/
-*.pid
-config.local.py
+
+# Temp
+*.swp

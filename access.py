@@ -45,27 +45,27 @@ def kill_sessions():
 
 
 # =========================
-# 🔴 NO CARD
+#  NO CARD
 # =========================
 def block_access():
     log("[-] LOCK SYSTEM")
 
     kill_sessions()
 
-    # 💀 GUI OFF + BLOCK
+    #  GUI OFF + BLOCK
     run(["systemctl", "stop", "lightdm"])
     run(["systemctl", "mask", "lightdm"])
 
-    # 💀 SSH OFF + BLOCK
+    #  SSH OFF + BLOCK
     run(["systemctl", "stop", "ssh"])
     run(["systemctl", "mask", "ssh"])
     run(["systemctl", "stop", "ssh.socket"])
     run(["systemctl", "mask", "ssh.socket"])
 
-    # 💀 kill user
+    #  kill user
     run(["pkill", "-KILL", "-u", "qweq1"])
 
-    # 💀 network OFF
+    #  network OFF
     run(["ip", "link", "set", "wlan0", "down"])
     run(["ip", "link", "set", "wlan1", "down"])
     run(["ip", "link", "set", "eth0", "down"])
@@ -73,22 +73,22 @@ def block_access():
 
 
 # =========================
-# 🟢 CARD PRESENT
+#  CARD PRESENT
 # =========================
 def allow_access():
     log("[+] ACCESS GRANTED")
 
-    # 🔓 network ON
+    #  network ON
     run(["rfkill", "unblock", "all"])
     run(["ip", "link", "set", "wlan0", "up"])
     run(["ip", "link", "set", "wlan1", "up"])
     run(["ip", "link", "set", "eth0", "up"])
 
-    # 🔓 GUI ON
+    #  GUI ON
     run(["systemctl", "unmask", "lightdm"])
     run(["systemctl", "start", "lightdm"])
 
-    # 🔓 SSH ON
+    #  SSH ON
     run(["systemctl", "unmask", "ssh"])
     run(["systemctl", "start", "ssh"])
     run(["systemctl", "unmask", "ssh.socket"])

@@ -17,7 +17,7 @@ System that controls access to a kiosk environment based on smartcard presence.
 
 ## Requirements
 
-- Kali Linux (ARM / Raspberry Pi)
+- Linux (ARM requied*)
 - PCSC smartcard reader
 - Python3 + pyscard
 
@@ -42,7 +42,6 @@ This system will:
 - disable SSH
 - drop network interfaces
 
-Use carefully on remote systems.
 
 ## Author
 
